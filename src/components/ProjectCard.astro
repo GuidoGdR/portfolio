@@ -1,10 +1,9 @@
 ---
 import Slider from "./Slider.astro";
 import type CustomImageMetadata from "../types/CustomImageMetadata";
-import type { RenderResult } from "astro:content";
 interface Props {
     title: string
-    description: Promise<RenderResult>
+    description: Promise<{ Content: any }>
     images?: Promise<CustomImageMetadata>[] | CustomImageMetadata[]
     tecnologies: {normal:string[], important: string[]}
     repoUrl: string

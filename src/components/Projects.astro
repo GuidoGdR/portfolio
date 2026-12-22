@@ -1,5 +1,5 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import ProjectCard from "./ProjectCard.astro";
 import { type ImageMetadata } from 'astro';
 import type CustomImageMetadata from '../types/CustomImageMetadata';
@@ -15,7 +15,7 @@ function getPorjectsImgaes(){
     projects.forEach((project => {
         const projectImages: Promise<CustomImageMetadata>[] = [];
         
-        const reg_exp = new RegExp(`^\\.\\.\\/assets\\/projects\\/${project.slug}\\/[^\\/]+\\.(png|jpg|jpeg|gif|webp)$`); 
+        const reg_exp = new RegExp(`^\\.\\.\\/assets\\/projects\\/${project.id}\\/[^\\/]+\\.(png|jpg|jpeg|gif|webp)$`); 
         
         for(const key in allProjectsImages) {
             if( reg_exp.test(key) ){
@@ -36,7 +36,7 @@ function getPorjectsImgaes(){
         }
         
         if (projectImages.length > 0) {
-            result[project.slug] = projectImages;
+            result[project.id] = projectImages;
         }
     }));
     return result
@@ -52,9 +52,9 @@ const projectsImages = getPorjectsImgaes();
             {
                 projects.map((project)=>{
                     const data = project.data;
-                    return <ProjectCard title={data.title} images={projectsImages[project.slug] }
+                    return <ProjectCard title={data.title} images={projectsImages[project.id] }
                         tecnologies={data.tecnologies} 
-                        description={project.render()}
+                        description={render(project)}
                         repoUrl={data.repoUrl}/>
                 })
             }
