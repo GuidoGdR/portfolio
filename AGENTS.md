@@ -31,7 +31,7 @@ Actualmente no existen scripts de `lint`, `format`, `typecheck` ni tests. Usar `
 
 ## Project structure
 
-- `public/` — Archivos estáticos servidos tal cual: `logo.png`, `avatar.jpeg`, `CNAME`, `.nojekyll`
+- `public/` — Archivos estáticos servidos tal cual: `logo.png`, `avatar.jpeg`, `.nojekyll`
 - `src/` — Código fuente del sitio
   - `assets/projects/` — Capturas de proyectos organizadas en subcarpetas por id (`1/`, `2/`, ...). Astro las optimiza y sirve como imágenes. La subcarpeta debe coincidir con el id del proyecto en `src/content/projects/`
   - `components/` — Componentes `.astro` de las secciones y piezas de UI: `Header`, `About`, `Skills`, `Projects`, `ProjectCard`, `Slider`, `Contact`, `Footer`, `Modal`, `ThemeToggle`
@@ -55,7 +55,7 @@ Sitio estático de una sola página sin framework de UI en cliente.
 2. **Página (`pages/index.astro`)**: Importa y compone los componentes de sección dentro de `Layout`.
 3. **Secciones (`components/*.astro`)**: Cada sección es un componente `.astro` con su markup y estilos scoped.
 4. **Proyectos (`Projects.astro`)**: Obtiene la colección con `getCollection('projects')`, descubre las imágenes de `src/assets/projects/<id>/` con `import.meta.glob`, y pasa los datos a `ProjectCard.astro`, que renderiza la descripción Markdown con `render(project)` y las imágenes con `Slider.astro`.
-5. **Interactividad**: Scripts de cliente limitados a lo necesario. El tema claro/oscuro se guarda en `localStorage` bajo la clave `theme` y se aplica con `data-theme` en `<html>`. El form de contacto realiza `fetch` a `https://api.guidodorego.com/contact` y usa Cloudflare Turnstile.
+5. **Interactividad**: Scripts de cliente limitados a lo necesario. El tema claro/oscuro se guarda en `localStorage` bajo la clave `theme` y se aplica con `data-theme` en `<html>`. El formulario de contacto está deshabilitado temporalmente (sin backend ni Turnstile).
 6. **Build/Deploy**: `astro build` genera `dist/`; GitHub Actions lo publica en GitHub Pages.
 
 ### Reglas de arquitectura
@@ -82,7 +82,8 @@ Sitio estático de una sola página sin framework de UI en cliente.
 - Contenido:
   - El campo `tecnologies` (con esa ortografía) y el campo opcional `demo` son parte del schema actual. No renombrarlos sin migrar datos y componentes.
   - Si se agrega un campo al schema, actualizar `content.config.ts` y los componentes que lo consumen.
-- Respetar `public/CNAME`, `public/.nojekyll` y `.github/workflows/deploy.yml`; son necesarios para GitHub Pages.
+- El sitio se despliega como project site en `https://guidogdr.github.io/portfolio/`; `site` y `base` están configurados en `astro.config.mjs`. Usar `import.meta.env.BASE_URL` para assets de `public/`.
+- Respetar `public/.nojekyll` y `.github/workflows/deploy.yml`; son necesarios para GitHub Pages.
 - Tras crear o modificar código, ejecutar `npm run build` y avisar si hay errores. Si el error es menor y está relacionado con el cambio, corregirlo.
 - Si la orden no está clara o hay menos de 80% de seguridad: preguntar antes de asumir.
 

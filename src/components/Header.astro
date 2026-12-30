@@ -6,7 +6,7 @@ import ThemeToggle from './ThemeToggle.astro';
     <div class="container">
             
         <a class="logo" href="#">
-            <img src="logo.png" alt="Tu foto de perfil"> 
+            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Tu foto de perfil"> 
         </a>
         
         <input type="checkbox" id="menu-toggle" class="menu-checkbox" aria-controls="main-nav">
