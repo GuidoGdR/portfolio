@@ -55,7 +55,7 @@ Sitio estático de una sola página sin framework de UI en cliente.
 2. **Página (`pages/index.astro`)**: Importa y compone los componentes de sección dentro de `Layout`.
 3. **Secciones (`components/*.astro`)**: Cada sección es un componente `.astro` con su markup y estilos scoped.
 4. **Proyectos (`Projects.astro`)**: Obtiene la colección con `getCollection('projects')`, descubre las imágenes de `src/assets/projects/<id>/` con `import.meta.glob`, y pasa los datos a `ProjectCard.astro`, que renderiza la descripción Markdown con `render(project)` y las imágenes con `Slider.astro`.
-5. **Interactividad**: Scripts de cliente limitados a lo necesario. El tema claro/oscuro se guarda en `localStorage` bajo la clave `theme` y se aplica con `data-theme` en `<html>`. El formulario de contacto está deshabilitado temporalmente (sin backend ni Turnstile).
+5. **Interactividad**: Scripts de cliente limitados a lo necesario. El tema claro/oscuro se guarda en `localStorage` bajo la clave `theme` y se aplica con `data-theme` en `<html>`. El formulario de contacto hace `POST` a la API de AWS Lambda configurada en `PUBLIC_CONTACT_API_URL` y usa Cloudflare Turnstile con `PUBLIC_TURNSTILE_SITE_KEY` (ver `.env.example`; en CI se pasan desde GitHub Actions Variables).
 6. **Build/Deploy**: `astro build` genera `dist/`; GitHub Actions lo publica en GitHub Pages.
 
 ### Reglas de arquitectura

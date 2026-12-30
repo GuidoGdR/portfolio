@@ -32,6 +32,9 @@ jobs:
         run: npm ci
 
       - name: Run build
+        env:
+          PUBLIC_CONTACT_API_URL: ${{ vars.PUBLIC_CONTACT_API_URL }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
         run: npm run build
         
       - name: Upload artifact
